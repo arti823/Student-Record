@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Application Record</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+
+        input {
+            width: 90%;
+            padding: 8px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .display-btn {
+            background-color: #007bff;
+            color: white;
+        }
+
+        table {
+            margin-top: 20px;
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Student Record</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="text" id="roll" placeholder="Enter Roll Number">
+
+    <br>
+
+    <button class="submit-btn" onclick="addStudent()">Submit</button>
+    <button class="display-btn" onclick="displayStudents()">Display</button>
+
+    <div id="output"></div>
+</div>
+
+<script>
+    let students = [];
+
+    function addStudent() {
+        let name = document.getElementById("name").value;
+        let roll = document.getElementById("roll").value;
+
+        if (name === "" || roll === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        students.push({ name: name, roll: roll });
+
+        document.getElementById("name").value = "";
+        document.getElementById("roll").value = "";
+
+        alert("Student Added!");
+    }
+
+    function displayStudents() {
+        let output = "<table><tr><th>Name</th><th>Roll No</th></tr>";
+
+        students.forEach(function(student) {
+            output += `<tr><td>${student.name}</td><td>${student.roll}</td></tr>`;
+        });
+
+        output += "</table>";
+
+        document.getElementById("output").innerHTML = output;
+    }
+</script>
+
+</body>
+</html>
